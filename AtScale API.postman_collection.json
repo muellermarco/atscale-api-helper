@@ -1,0 +1,887 @@
+{
+  "info": {
+    "_postman_id": "485ae06e-973e-42dd-9167-532201216d60",
+    "name": "AtScale API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "9659214"
+  },
+  "item": [
+    {
+      "name": "Tokens",
+      "item": [
+        {
+          "name": "get access token engine",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Parse the response body as JSON\r",
+                  "let jsonData = pm.response.json();\r",
+                  "\r",
+                  "// Store the access_token into a collection/environment/global variable\r",
+                  "pm.environment.set(\"access_token_engine\", jsonData.access_token);\r",
+                  "\r",
+                  "// Optional: log it for debugging\r",
+                  "console.log(\"Access token set:\", jsonData.access_token);\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "client_id",
+                  "value": "atscale-engine",
+                  "type": "text",
+                  "uuid": "0c2bfe1f-fbbe-4b7b-b83b-71d6edeebcde"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "{{atscale-engine-secret}}",
+                  "type": "text",
+                  "uuid": "a14684c1-4639-4d7e-b13c-9eeaa5cccc17"
+                },
+                {
+                  "key": "grant_type",
+                  "value": "urn:ietf:params:oauth:grant-type:token-exchange",
+                  "type": "text",
+                  "uuid": "d1215ee6-00e7-416e-9529-22a2d790a795"
+                },
+                {
+                  "key": "requested_subject",
+                  "value": "{{requested_subject}}",
+                  "type": "text",
+                  "uuid": "c1e3a62c-cee8-4fca-b41b-1010aac4ea7d"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{atscale-url}}/auth/realms/atscale/protocol/openid-connect/token",
+              "host": [
+                "{{atscale-url}}"
+              ],
+              "path": [
+                "auth",
+                "realms",
+                "atscale",
+                "protocol",
+                "openid-connect",
+                "token"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "DSO",
+      "item": [
+        {
+          "name": "get DSO Total",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token_engine}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{atscale-url}}/engine/v1/billing/dso",
+              "host": [
+                "{{atscale-url}}"
+              ],
+              "path": [
+                "engine",
+                "v1",
+                "billing",
+                "dso"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get DSO per model",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token_engine}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{atscale-url}}/engine/v1/billing/dso/models",
+              "host": [
+                "{{atscale-url}}"
+              ],
+              "path": [
+                "engine",
+                "v1",
+                "billing",
+                "dso",
+                "models"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get DSO history",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token_engine}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{atscale-url}}/engine/v1/billing/dso/models",
+              "host": [
+                "{{atscale-url}}"
+              ],
+              "path": [
+                "engine",
+                "v1",
+                "billing",
+                "dso",
+                "models"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Aggregates",
+      "item": [
+        {
+          "name": "get aggregate definition",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{atscale-url}}/v1/aggregates?catalogId=22efc0a3-c65a-4c57-a67e-548327903286",
+              "host": [
+                "{{atscale-url}}"
+              ],
+              "path": [
+                "v1",
+                "aggregates"
+              ],
+              "query": [
+                {
+                  "key": "catalogId",
+                  "value": "22efc0a3-c65a-4c57-a67e-548327903286"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get aggregates",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{atscale-url}}/v1/aggregates",
+              "host": [
+                "{{atscale-url}}"
+              ],
+              "path": [
+                "v1",
+                "aggregates"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete aggregates",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token_engine}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{atscale-url}}/engine/aggregates/catalog/:catalogId/model/:modelId",
+              "host": [
+                "{{atscale-url}}"
+              ],
+              "path": [
+                "engine",
+                "aggregates",
+                "catalog",
+                ":catalogId",
+                "model",
+                ":modelId"
+              ],
+              "variable": [
+                {
+                  "key": "catalogId",
+                  "value": "5fc52edb-e023-5944-a437-02a78ad1ff0e"
+                },
+                {
+                  "key": "modelId",
+                  "value": "e4fd2776-f433-5592-ba9b-6ccbc4596d9c"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete instance",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token_engine}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{atscale-url}}/engine/aggregates/definitionId/:definitionId",
+              "host": [
+                "{{atscale-url}}"
+              ],
+              "path": [
+                "engine",
+                "aggregates",
+                "definitionId",
+                ":definitionId"
+              ],
+              "variable": [
+                {
+                  "key": "definitionId",
+                  "value": "22efc0a3-c65a-4c57-a67e-548327903286"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get instance",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token_engine}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{atscale-url}}/engine/aggregates/definitionId/:definitionId",
+              "host": [
+                "{{atscale-url}}"
+              ],
+              "path": [
+                "engine",
+                "aggregates",
+                "definitionId",
+                ":definitionId"
+              ],
+              "variable": [
+                {
+                  "key": "definitionId",
+                  "value": "22efc0a3-c65a-4c57-a67e-548327903286"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "export Agg Definition",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{user_api_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{atscale-url}}/v1/aggregates/export/catalogs/:catalogId/models/:modelId",
+              "host": [
+                "{{atscale-url}}"
+              ],
+              "path": [
+                "v1",
+                "aggregates",
+                "export",
+                "catalogs",
+                ":catalogId",
+                "models",
+                ":modelId"
+              ],
+              "variable": [
+                {
+                  "key": "catalogId",
+                  "value": "6b005dc1-c966-53d1-b9b8-fdbfefe078d5"
+                },
+                {
+                  "key": "modelId",
+                  "value": "26754e88-e2df-5c65-b54b-c3d5d3ebd16b"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Aggregates Maintenance",
+      "item": [
+        {
+          "name": "get scheduled maint jobs",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token_engine}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{atscale-url}}/engine/aggregates/maintenance/scheduler/jobs",
+              "host": [
+                "{{atscale-url}}"
+              ],
+              "path": [
+                "engine",
+                "aggregates",
+                "maintenance",
+                "scheduler",
+                "jobs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create scheduled maint jobs",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token_engine}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"time_expression\":\"0 0 1 * * ?\",\"scheduler_type\": \"time-based\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{atscale-url}}/engine/aggregates/maintenance/scheduler/jobs",
+              "host": [
+                "{{atscale-url}}"
+              ],
+              "path": [
+                "engine",
+                "aggregates",
+                "maintenance",
+                "scheduler",
+                "jobs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete scheduled maint jobs",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token_engine}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{atscale-url}}/engine/aggregates/maintenance/scheduler/jobs/jobId/523fe065-2a58-3e4b-88e9-4afa9463fec6",
+              "host": [
+                "{{atscale-url}}"
+              ],
+              "path": [
+                "engine",
+                "aggregates",
+                "maintenance",
+                "scheduler",
+                "jobs",
+                "jobId",
+                "523fe065-2a58-3e4b-88e9-4afa9463fec6"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "call maintenance",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token_engine}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{atscale-url}}/engine/aggregates/maintenance/run-immediately",
+              "host": [
+                "{{atscale-url}}"
+              ],
+              "path": [
+                "engine",
+                "aggregates",
+                "maintenance",
+                "run-immediately"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Aggregates Batch",
+      "item": [
+        {
+          "name": "build aggregates via engine",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token_engine}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{atscale-url}}/engine/aggregates/scheduled-builds/projectId/:projectId/cubeId/:cubeId",
+              "host": [
+                "{{atscale-url}}"
+              ],
+              "path": [
+                "engine",
+                "aggregates",
+                "scheduled-builds",
+                "projectId",
+                ":projectId",
+                "cubeId",
+                ":cubeId"
+              ],
+              "variable": [
+                {
+                  "key": "projectId",
+                  "value": "5fc52edb-e023-5944-a437-02a78ad1ff0e"
+                },
+                {
+                  "key": "cubeId",
+                  "value": "4d9087f1-3301-59f8-ab5a-858fa8b0114f"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get batch",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token_engine}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{atscale-url}}/engine/aggregate-batch",
+              "host": [
+                "{{atscale-url}}"
+              ],
+              "path": [
+                "engine",
+                "aggregate-batch"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "build aggregates immediately",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{atscale-url}}/v1/aggregates-batch/catalogs/:catalogId/models/:modelId?isFullBuild=false",
+              "host": [
+                "{{atscale-url}}"
+              ],
+              "path": [
+                "v1",
+                "aggregates-batch",
+                "catalogs",
+                ":catalogId",
+                "models",
+                ":modelId"
+              ],
+              "query": [
+                {
+                  "key": "isFullBuild",
+                  "value": "false"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "catalogId",
+                  "value": "6b005dc1-c966-53d1-b9b8-fdbfefe078d5"
+                },
+                {
+                  "key": "modelId",
+                  "value": "efb3399b-553a-5fb7-9e95-f9a9121e117e"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get batch history",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token_engine}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "limit",
+                "value": "200",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{atscale-url}}/engine/aggregate-batch/history?limit=200&page=1",
+              "host": [
+                "{{atscale-url}}"
+              ],
+              "path": [
+                "engine",
+                "aggregate-batch",
+                "history"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "200"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get scheduled builds",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{atscale-url}}/v1/catalogs/:catalogId/models/:modelId/aggregates-creation/scheduler",
+              "host": [
+                "{{atscale-url}}"
+              ],
+              "path": [
+                "v1",
+                "catalogs",
+                ":catalogId",
+                "models",
+                ":modelId",
+                "aggregates-creation",
+                "scheduler"
+              ],
+              "variable": [
+                {
+                  "key": "catalogId",
+                  "value": "6b005dc1-c966-53d1-b9b8-fdbfefe078d5"
+                },
+                {
+                  "key": "modelId",
+                  "value": "4706b3fd-c49e-5c79-8c5e-59aa8182131c"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "kill batch",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token_engine}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{atscale-url}}/engine/aggregate-batch/projectId/:projectId/batchId/:batchId",
+              "host": [
+                "{{atscale-url}}"
+              ],
+              "path": [
+                "engine",
+                "aggregate-batch",
+                "projectId",
+                ":projectId",
+                "batchId",
+                ":batchId"
+              ],
+              "variable": [
+                {
+                  "key": "projectId",
+                  "value": "6b005dc1-c966-53d1-b9b8-fdbfefe078d5"
+                },
+                {
+                  "key": "batchId",
+                  "value": "48003193-91aa-4c68-a27c-760bbfb92e4b"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Query",
+      "item": [
+        {
+          "name": "create query on XMLA endpoint",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token_engine}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "<Envelope xmlns=\"http://schemas.xmlsoap.org/soap/envelope/\">\r\n    <Body>\r\n        <Execute xmlns=\"urn:schemas-microsoft-com:xml-analysis\">\r\n            <Command>\r\n                <Statement> \t\r\nSELECT \r\n Crossjoin(Hierarchize( Crossjoin( { Union( { [Attributs produit].[A0070].[A0070].Members} , {[Attributs produit].[A0070].[All]}) }  ,  { Union( { [Attributs produit].[A0053].[A0053].Members} , {[Attributs produit].[A0053].[All]}) }  ,  { Union( { [Nomenclature super].[A0102_libelle].[A0102_libelle].Members} , {[Nomenclature super].[A0102_libelle].[All]}) }  ,  { Union( { [Nomenclature super].[A0103_libelle].[A0103_libelle].Members} , {[Nomenclature super].[A0103_libelle].[All]}) }  ,  { Union( { [Attributs produit].[A0131].[A0131].Members} , {[Attributs produit].[A0131].[All]}) }  ,  { Union( { [date_dimension].[Day_Date_Hierarchy].[A0003_bv_date].Members} , {[date_dimension].[Day_Date_Hierarchy].[All]}) }  ,  { Union( { [Nomenclature super].[A0104_libelle].[A0104_libelle].Members} , {[Nomenclature super].[A0104_libelle].[All]}) }  ,  { Union( { [Attributs produit].[A0059].[A0059].Members} , {[Attributs produit].[A0059].[All]}) }  )),{ [Measures].[M2459_u_bv_stock_store_mnth_sql] }  ) ON COLUMNS \r\n FROM [DFM003 - Analyses des Stocks (SM)]\r\n\r\n\t\t\t</Statement>\r\n            </Command>\r\n            <Properties>\r\n                <PropertyList>\r\n                \t<Cube>DFM003 - Analyses des Stocks (SM)</Cube>\r\n                    <Catalog>RPB consolidés</Catalog>\r\n                    <UseAggregates>true</UseAggregates>\r\n                    <GenerateAggregates>true</GenerateAggregates>\r\n                    <UseQueryCache>false</UseQueryCache>\r\n                    <UseAggregateCache>true</UseAggregateCache>\r\n                </PropertyList>\r\n            </Properties>\r\n        </Execute>\r\n    </Body>\r\n</Envelope>",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{atscale-url}}/engine/xmla",
+              "host": [
+                "{{atscale-url}}"
+              ],
+              "path": [
+                "engine",
+                "xmla"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Catalog",
+      "item": [
+        {
+          "name": "get Catalogs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{atscale-url}}/v1/catalogs",
+              "host": [
+                "{{atscale-url}}"
+              ],
+              "path": [
+                "v1",
+                "catalogs"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Repo",
+      "item": [
+        {
+          "name": "get repositories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{atscale-url}}/v1/repos",
+              "host": [
+                "{{atscale-url}}"
+              ],
+              "path": [
+                "v1",
+                "repos"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{user_api_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
