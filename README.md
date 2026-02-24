@@ -30,7 +30,7 @@ This repository contains a Postman collection and environment file for interacti
 The collection is organized into the following folders:
 
 - **Tokens**: Authentication and token management.
-- **DSO**: Data Source Optimization operations (get totals, per model, history).
+- **DSO**: Deployed Semantic Objects (get totals, per model, history).
 - **Aggregates**: Manage aggregate definitions and instances (get, delete, export).
 - **Aggregates Maintenance**: Scheduled maintenance jobs for aggregates.
 - **Aggregates Batch**: Batch operations for building and managing aggregates.
